@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>وِجهتي (Wijhati) — مرشد التخصصات الجامعية والمهن المستقبلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy-dark: #091324;
+      --navy: #0f203d;
+      --navy-light: #18315c;
+      --gold: #f5b727;
+      --gold-soft: rgba(245, 183, 39, 0.14);
+      --gold-border: rgba(245, 183, 39, 0.35);
+      --blue-accent: #2c7be5;
+      --text-main: #f8fafc;
+      --text-muted: #b8c4d9;
+      --card-bg: rgba(18, 36, 66, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --success: #22c55e;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top right, #16305c 0%, var(--navy-dark) 55%, #050b14 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 19, 36, 0.85);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--gold), #e09900);
+      color: var(--navy-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 18px rgba(245, 183, 39, 0.3);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 1.15rem;
+      line-height: 1.2;
+      color: #fff;
+    }
+
+    .brand-text span {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      transition: 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #e39d08);
+      color: var(--navy-dark);
+      box-shadow: 0 10px 24px rgba(245, 183, 39, 0.28);
+    }
+
+    .btn-gold:hover {
+      box-shadow: 0 14px 28px rgba(245, 183, 39, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-border);
+      background: var(--gold-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 58px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      margin-bottom: 26px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 9px;
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 46px 0;
+    }
+
+    .section-head {
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.45rem, 2.8vw, 2rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Majors Grid */
+    .majors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .major-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .major-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-border);
+    }
+
+    .major-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .major-card h3 {
+      font-size: 1.22rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .major-preview {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .skill-chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Quiz Box */
+    .quiz-box {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--gold), #ffd269);
+      transition: width 0.3s ease;
+    }
+
+    .question-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .result-card {
+      background: rgba(9, 19, 36, 0.72);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .result-rank {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .result-card h4 {
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .result-card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .member-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .member-card strong {
+      display: block;
+      font-size: 1.08rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .member-card span {
+      font-size: 0.85rem;
+      color: var(--gold);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 17, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--navy);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .detail-block {
+      background: rgba(9, 19, 36, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .detail-block h4 {
+      color: var(--gold);
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .detail-block p {
+      color: var(--text-main);
+      font-size: 0.94rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 38px;
+      margin-top: 30px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <div class="brand-icon">و</div>
+        <div class="brand-text">
+          <strong>وِجهتي | Wijhati</strong>
+          <span>مرشد التخصصات والمهن بواقعية</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#majors" class="nav-link">يوم في حياة المتخصص</a>
+        <a href="#quiz" class="nav-link">اختبار الميول</a>
+        <a href="#team" class="nav-link">فريق العمل</a>
+      </nav>
+      <a href="#quiz" class="btn btn-gold">ابدأ الاختبار (5 أسئلة)</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">مبادرة طلابية عبر QR Code • بدون تعقيد</div>
+          <h1>تعرّف على التخصص من <span>واقع العمل اليومي</span>، مو من اسمه بس</h1>
+          <p>
+            منصة <strong>وِجهتي</strong> تساعد طلاب المرحلة الثانوية على تخيّل المهام الفعلية بعد التخرج، ومعرفة المواد والمهارات المطلوبة، واكتشاف التخصص الأقرب لطريقة تفكيرهم عبر اختبار سريع من 5 أسئلة.
+          </p>
+          <div class="hero-actions">
+            <a href="#quiz" class="btn btn-gold">ابدأ اختبار الميول السريع</a>
+            <a href="#majors" class="btn btn-outline">استعرض التخصصات</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>وش يقدم لك تطبيق وِجهتي؟</h3>
+          <ul class="feature-list">
+            <li>
+              <span class="dot"></span>
+              <span><strong>يوم في حياة المتخصص:</strong> قصة عملية توضح وش يسوي الموظف فعلياً من الصباح للمساء.</span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <span><strong>المواد والمهارات:</strong> صورة واضحة عن طبيعة الدراسة الجامعية والمهارات الأساسية.</span>
+            </li>
+            <li>
+              <span class="dot"></span>
+              <span><strong>اختبار 5 أسئلة:</strong> يرشح لك التخصصات الأقرب لميولك في أقل من دقيقة.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Majors Section -->
+    <section id="majors">
+      <div class="container">
+        <div class="section-head">
+          <h2>يوم في حياة المتخصص</h2>
+          <p>اختر أي تخصص لتقرأ سيناريو عملي عن يوم العمل الحقيقي بعد التخرج، والمواد الدراسية، وهل يناسبك.</p>
+        </div>
+        <div class="majors-grid" id="majorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <h2>اختبار الميول السريع (5 أسئلة)</h2>
+          <p>جاوب بصراحة حسب طريقتك في التفكير والعمل، وفي النهاية بنرشح لك أقرب التخصصات.</p>
+        </div>
+        <div class="quiz-box" id="quizBox"></div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+      <div class="container">
+        <div class="section-head">
+          <h2>فريق مشروع وِجهتي</h2>
+          <p>إعداد وتطوير طلاب المرحلة الثانوية ضمن مشروع عملي تفاعلي.</p>
+        </div>
+        <div class="team-grid">
+          <div class="member-card">
+            <strong>أنس</strong>
+            <span>فريق وِجهتي</span>
+          </div>
+          <div class="member-card">
+            <strong>منصور</strong>
+            <span>فريق وِجهتي</span>
+          </div>
+          <div class="member-card">
+            <strong>زهير</strong>
+            <span>فريق وِجهتي</span>
+          </div>
+          <div class="member-card">
+            <strong>محمد</strong>
+            <span>فريق وِجهتي</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Major Details Modal -->
+  <div class="modal-backdrop" id="majorModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <div class="modal-top">
+        <div>
+          <span class="major-tag" id="modalTag"></span>
+          <h3 id="modalTitle" style="font-size: 1.35rem; color: #fff;"></h3>
+        </div>
+        <button class="close-btn" id="closeModalBtn" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="detail-block">
+        <h4>يوم في حياة المتخصص</h4>
+        <p id="modalDayInLife"></p>
+      </div>
+
+      <div class="detail-block">
+        <h4>أبرز المواد الدراسية</h4>
+        <p id="modalCourses"></p>
+      </div>
+
+      <div class="detail-block">
+        <h4>لمن يناسب هذا التخصص؟</h4>
+        <p id="modalFit"></p>
+      </div>
+
+      <div style="text-align: left;">
+        <button class="btn btn-gold" id="modalDoneBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <strong>وِجهتي (Wijhati)</strong> — أداة إرشادية تعريفية لطلاب الثانوي • أنس، منصور، زهير، ومحمد
+    </div>
+  </footer>
+
+  <script>
+    const majors = [
+      {
+        id: "industrial",
+        tag: "هندسة وتطوير أنظمة",
+        title: "الهندسة الصناعية",
+        shortSummary: "تحسين الكفاءة وتقليل الهدر في المصانع والمنشآت والعمليات التشغيلية.",
+        skills: ["حل المشكلات", "تحليل العمليات", "العمل الجماعي"],
+        dayInLife:
+          "تبدأ يومك بمراجعة مؤشرات الإنتاج والانتظار في منشأة أو شركة، ثم تنزل للميدان لملاحظة خطوات العمل، وتكتشف مثلاً عنق زجاجة يسبب تأخيراً في التسليم، فتصمم خطة لإعادة ترتيب الخطوات وتقليل التكلفة والوقت بالتنسيق مع فرق التشغيل.",
+        courses:
+          "بحوث العمليات، إدارة الجودة والإنتاج، هندسة العوامل البشرية، الإحصاء الهندسي، ومحاكاة الأنظمة.",
+        fit:
+          "يناسب من يحب تنظيم الأشياء، فهم كيف تشتغل الأنظمة ككل، وتطوير طريقة العمل بدون الاعتماد على الحفظ فقط."
+      },
+      {
+        id: "data",
+        tag: "تحليل وذكاء رقمي",
+        title: "علوم البيانات",
+        shortSummary: "قراءة البيانات الضخمة واستخراج أنماط تساعد أصحاب القرار على اتخاذ خطوات أدق.",
+        skills: ["قراءة الأرقام", "البرمجة", "التفكير المنطقي"],
+        dayInLife:
+          "تفتح لوحات البيانات وسجلات المبيعات أو الاستخدام لتبحث عن سبب تغيّر مفاجئ في سلوك العملاء، تنظف البيانات وتكتب أكواد تحليل وتبني نموذج توقع، ثم تعرض خلاصة واضحة ومبسطة للإدارة تساعدهم في قرارهم القادم.",
+        courses:
+          "البرمجة (مثل Python)، الاحتمالات والإحصاء، قواعد البيانات، تعلم الآلة، وتصور البيانات.",
+        fit:
+          "يناسب من يستمتع بالأرقام والبحث عن الأنماط الخفية ويحب إثبات الفرضيات بالأدلة."
+      },
+      {
+        id: "supply",
+        tag: "إمداد وتشغيل لوجستي",
+        title: "سلاسل الإمداد",
+        shortSummary: "ضمان وصول المواد والمنتجات من المصدر إلى المستهلك في الوقت المناسب وبأقل تكلفة.",
+        skills: ["التخطيط السريع", "التفاوض والتواصل", "إدارة المخاطر"],
+        dayInLife:
+          "تتابع حركة شحنات قادمة من موردين وموانئ ومستودعات، وعندما يطرأ تأخير بسبب طقس أو ازدحام أو نقص مخزون، تتحرك سريعاً لتفعيل بديل أو إعادة جدولة التوزيع حتى لا يتوقف العمل أو يفرغ الرف.",
+        courses:
+          "إدارة المشتريات والمخازن، النقل واللوجستيات، التنبؤ بالطلب، وسلاسل الإمداد العالمية.",
+        fit:
+          "يناسب من يفضل بيئة العمل المتجددة وسريعة التفاعل ويحب تنسيق الخطط بين أكثر من جهة."
+      },
+      {
+        id: "cyber",
+        tag: "أمن وحماية رقمية",
+        title: "الأمن السيبراني",
+        shortSummary: "حماية الأنظمة والشبكات والبيانات من الاختراق والاستجابة السريعة للتهديدات.",
+        skills: ["الدقة والانتباه", "التحقيق والتحليل", "التعلم المستمر"],
+        dayInLife:
+          "تراقب تنبيهات الأمان وسجلات الشبكة، وتفحص محاولات دخول مشبوهة أو ثغرات محتملة في الأنظمة، وتشارك في اختبارات الحماية وتحديث السياسات الأمنية وتوعية الموظفين لتقليل احتمالية التعرض لهجوم.",
+        courses:
+          "شبكات الحاسب، أنظمة التشغيل، التشفير، التحقيق الجنائي الرقمي، واختبار الاختراق وأمن التطبيقات.",
+        fit:
+          "يناسب من لديه فضول تقني، صبر في تتبع التفاصيل، ورغبة في فهم كيف تحدث الثغرات وكيف تُسد."
+      },
+      {
+        id: "graphic",
+        tag: "إبداع وهوية بصرية",
+        title: "التصميم الجرافيكي",
+        shortSummary: "تحويل الأفكار والرسائل إلى تصاميم بصرية واضحة ومؤثرة للمنتجات والمنصات.",
+        skills: ["الذائقة البصرية", "التواصل الإبداعي", "إدارة الوقت"],
+        dayInLife:
+          "تستلم فكرة حملة أو هوية مشروع من العميل أو الفريق، تجمع إلهامات وتصنع مسودات للتكوين والألوان والخطوط، ثم تعدّل التفاصيل بناءً على الملاحظات حتى تخرج بتصميم متكامل يعبر عن الفكرة بوضوح.",
+        courses:
+          "أسس التصميم واللون، الطباعة وتصميم الخطوط، الهوية البصرية، وتصميم الواجهات والوسائط الرقمية.",
+        fit:
+          "يناسب من يفكر بالصور والشكل العام، ويحب الابتكار البصري وتقديم الأفكار بشكل جذاب."
+      }
+    ];
+
+    const questions = [
+      {
+        q: "1. لو طُلب منك ترتيب مشروع جماعي متعثر قبل التسليم، وش أول شي يشدك؟",
+        options: [
+          { text: "إعادة توزيع المهام وتعديل خطوات العمل لإزالة التأخير", scores: { industrial: 2, supply: 2 } },
+          { text: "فحص الأرقام والمؤشرات لمعرفة وين الخلل بدقة", scores: { data: 2, cyber: 1 } },
+          { text: "إخراج العرض والشكل البصري بأسلوب جذاب ومرتب", scores: { graphic: 2 } }
+        ]
+      },
+      {
+        q: "2. أي نوع من التحديات يمتعك أكثر؟",
+        options: [
+          { text: "تأمين نظام أو اكتشاف نقطة ضعف وحمايتها", scores: { cyber: 2, data: 1 } },
+          { text: "تنسيق وصول شيء في وقته رغم تغيّر الظروف", scores: { supply: 2, industrial: 1 } },
+          { text: "تحويل فكرة مجردة إلى تصميم أو شكل ملموس", scores: { graphic: 2 } }
+        ]
+      },
+      {
+        q: "3. كيف تفضل التعامل مع المعلومات في الدراسة والعمل؟",
+        options: [
+          { text: "أحب الجداول، المقارنات، واستنتاج النتائج من البيانات", scores: { data: 2, industrial: 1 } },
+          { text: "أحب الخطوات العملية، الخرائط، وتنظيم مسار العمل", scores: { industrial: 2, supply: 2 } },
+          { text: "أحب الأمثلة البصرية، التلخيص الواضح، والابتكار", scores: { graphic: 2, cyber: 1 } }
+        ]
+      },
+      {
+        q: "4. في بيئة العمل المستقبلية، وش الجو اللي يريحك أكثر؟",
+        options: [
+          { text: "متابعة وحركة وتنسيق مستمر بين فرق ومراحل مختلفة", scores: { supply: 2, industrial: 1 } },
+          { text: "تركيز عميق على جهاز أو نظام أو تحليل دقيق", scores: { cyber: 2, data: 2 } },
+          { text: "مساحة إبداعية لتجربة أفكار وتصاميم جديدة", scores: { graphic: 2 } }
+        ]
+      },
+      {
+        q: "5. وش أكثر جملة تشبهك لما تختار تخصصك الجامعي؟",
+        options: [
+          { text: "أبي تخصص يخليني أطور كفاءة الأنظمة والعمليات", scores: { industrial: 2, supply: 1 } },
+          { text: "أبي تخصص يجمع بين التقنية والتحليل وحل المشكلات", scores: { data: 2, cyber: 2 } },
+          { text: "أبي تخصص يبرز إبداعي ولمستي الخاصة في العمل", scores: { graphic: 2 } }
+        ]
+      }
+    ];
+
+    const majorsGrid = document.getElementById("majorsGrid");
+    const quizBox = document.getElementById("quizBox");
+    const modal = document.getElementById("majorModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalDoneBtn = document.getElementById("modalDoneBtn");
+
+    function renderMajors() {
+      majorsGrid.innerHTML = majors
+        .map(
+          (m) => `
+          <article class="major-card">
+            <div>
+              <span class="major-tag">${m.tag}</span>
+              <h3>${m.title}</h3>
+              <p class="major-preview">${m.shortSummary}</p>
+              <div class="skills-row">
+                ${m.skills.map((s) => `<span class="skill-chip">${s}</span>`).join("")}
+              </div>
+            </div>
+            <button class="btn btn-outline" onclick="openMajorModal('${m.id}')">
+              اقرأ: يوم في حياة المتخصص
+            </button>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function openMajorModal(id) {
+      const major = majors.find((m) => m.id === id);
+      if (!major) return;
+      document.getElementById("modalTag").textContent = major.tag;
+      document.getElementById("modalTitle").textContent = major.title;
+      document.getElementById("modalDayInLife").textContent = major.dayInLife;
+      document.getElementById("modalCourses").textContent = major.courses;
+      document.getElementById("modalFit").textContent = major.fit;
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeMajorModal() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    closeModalBtn.addEventListener("click", closeMajorModal);
+    modalDoneBtn.addEventListener("click", closeMajorModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeMajorModal();
+    });
+
+    let currentStep = 0;
+    let scores = {
+      industrial: 0,
+      data: 0,
+      supply: 0,
+      cyber: 0,
+      graphic: 0
+    };
+
+    function resetQuiz() {
+      currentStep = 0;
+      scores = {
+        industrial: 0,
+        data: 0,
+        supply: 0,
+        cyber: 0,
+        graphic: 0
+      };
+      renderQuiz();
+    }
+
+    function chooseOption(optionScores) {
+      for (const [key, val] of Object.entries(optionScores)) {
+        scores[key] = (scores[key] || 0) + val;
+      }
+      currentStep++;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      if (currentStep < questions.length) {
+        const item = questions[currentStep];
+        const percent = ((currentStep + 1) / questions.length) * 100;
+
+        quizBox.innerHTML = `
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>السؤال ${currentStep + 1} من ${questions.length}</span>
+              <span>${Math.round(percent)}%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${percent}%"></div>
+            </div>
+          </div>
+          <div class="question-title">${item.q}</div>
+          <div class="options-list">
+            ${item.options
+              .map(
+                (opt, idx) => `
+                <button class="option-btn" onclick="selectQuizOption(${currentStep}, ${idx})">
+                  ${opt.text}
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        `;
+        return;
+      }
+
+      const ranked = [...majors]
+        .map((m) => ({ ...m, score: scores[m.id] || 0 }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 3);
+
+      const ranksLabel = ["الترشيح الأول الأقرب لك", "الترشيح الثاني", "الترشيح الثالث"];
+
+      quizBox.innerHTML = `
+        <h3 style="font-size: 1.3rem; color: var(--gold); margin-bottom: 8px;">نتيجة اختبار الميول</h3>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">
+          بناءً على إجاباتك في الأسئلة الخمسة، هذه أكثر التخصصات توافقاً مع طريقة تفكيرك:
+        </p>
+        ${ranked
+          .map(
+            (m, i) => `
+            <div class="result-card">
+              <div class="result-rank">${ranksLabel[i]}</div>
+              <h4>${m.title}</h4>
+              <p>${m.shortSummary}</p>
+              <button class="btn btn-outline" onclick="openMajorModal('${m.id}')">
+                استعرض يوم في حياة المتخصص
+              </button>
+            </div>
+          `
+          )
+          .join("")}
+        <div style="margin-top: 18px;">
+          <button class="btn btn-gold" onclick="resetQuiz()">إعادة الاختبار</button>
+        </div>
+      `;
+    }
+
+    window.selectQuizOption = function (qIndex, optIndex) {
+      if (qIndex !== currentStep) return;
+      const chosen = questions[qIndex].options[optIndex];
+      chooseOption(chosen.scores);
+    };
+
+    window.openMajorModal = openMajorModal;
+    window.resetQuiz = resetQuiz;
+
+    renderMajors();
+    renderQuiz();
+  </script>
+</body>
+</html>
